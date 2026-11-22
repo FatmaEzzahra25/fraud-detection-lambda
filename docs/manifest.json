@@ -1,0 +1,39 @@
+{
+  "source": "PaySim - https://www.kaggle.com/datasets/ealaxi/paysim1 (CC BY-SA 4.0)",
+  "file": "PaySim.csv",
+  "size_bytes": 493534783,
+  "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "audited_at": "2026-11-15T11:17:34",
+  "header_ok": true,
+  "rows": 6362620,
+  "positives_fraud": 8213,
+  "negatives": 6354407,
+  "fraud_rate_%": 0.1291,
+  "step_min": 1,
+  "step_max": 743,
+  "steps_present": 743,
+  "isFlaggedFraud_ones": 16,
+  "quality": {
+    "nulls_per_column": {
+      "step": 0,
+      "type": 0,
+      "amount": 0,
+      "nameOrig": 0,
+      "oldbalanceOrg": 0,
+      "newbalanceOrig": 0,
+      "nameDest": 0,
+      "oldbalanceDest": 0,
+      "newbalanceDest": 0,
+      "isFraud": 0,
+      "isFlaggedFraud": 0
+    },
+    "step_non_numeric": 0,
+    "amount_non_numeric": 0,
+    "isFraud_non_numeric": 0,
+    "amount_negative": 0,
+    "amount_zero": 16,
+    "step_out_of_1_744": 0,
+    "amount_max": 92445516.64
+  },
+  "processing_version": "audit_v1"
+}

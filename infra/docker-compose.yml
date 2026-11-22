@@ -1,0 +1,39 @@
+# P02 - Cluster Hadoop 3 (HDFS + YARN) en pseudo-distribue sur Docker
+# Lancer : docker compose up -d      Arreter : docker compose down
+services:
+  namenode:
+    image: apache/hadoop:3
+    container_name: p02-namenode
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"      # interface web HDFS
+    env_file: [./config]
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-hadoop/dfs/name"   # = dfs.namenode.name.dir reel (user hadoop) : evite le re-format a chaque demarrage
+    volumes:
+      - ../data/split:/input:ro           # train/val/test.csv (NE PAS monter sur /data : reserve a HDFS)
+      - ../mapreduce:/mapreduce:ro      # JAR Java compiles (plus tard)
+  datanode:
+    image: apache/hadoop:3
+    container_name: p02-datanode
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    env_file: [./config]
+    depends_on: [namenode]
+  resourcemanager:
+    image: apache/hadoop:3
+    container_name: p02-resourcemanager
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    ports:
+      - "8088:8088"      # interface web YARN
+    env_file: [./config]
+    depends_on: [namenode]
+  nodemanager:
+    image: apache/hadoop:3
+    container_name: p02-nodemanager
+    hostname: nodemanager
+    command: ["yarn", "nodemanager"]
+    env_file: [./config]
+    depends_on: [resourcemanager]

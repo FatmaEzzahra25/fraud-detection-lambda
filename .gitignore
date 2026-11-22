@@ -1,0 +1,44 @@
+# Donnees (trop volumineuses pour GitHub, PaySim.csv fait ~470 Mo)
+data/
+*.csv.gz
+!tests/**/*.csv
+
+# Artefacts generes
+models/
+results/
+serving/
+logs/
+*.sqlite
+*.joblib
+
+# Java / Maven
+target/
+*.class
+*.jar
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Hadoop / Docker (volumes locaux)
+infra/data/
+infra/volumes/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# Systeme / editeur
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
