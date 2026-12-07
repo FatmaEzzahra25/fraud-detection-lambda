@@ -3,7 +3,11 @@
 LECTURE SEULE : ce programme ne modifie ni les bases SQLite, ni les modeles, ni les
 resultats. Il ne relance ni le test, ni le batch, ni le rejeu.
 
+<<<<<<< HEAD
 Lancer depuis le dossier fraud-detection-lambda :
+=======
+Lancer depuis le dossier p02 :
+>>>>>>> 5e527294aab9fb37b2103b8747b9e2001754a45e
     .venv\\Scripts\\python.exe -m streamlit run dashboard\\app.py
 
 Couleurs : bleu nuit et cyan, comme la presentation. Pour les ajuster, change les
@@ -44,7 +48,11 @@ MODEL_LABELS = {
     "rule": "Règle",
 }
 
+<<<<<<< HEAD
 st.set_page_config(page_title="Détection de fraude", layout="wide")
+=======
+st.set_page_config(page_title="P02 - Détection de fraude", layout="wide")
+>>>>>>> 5e527294aab9fb37b2103b8747b9e2001754a45e
 
 CSS = """
 <style>
@@ -224,7 +232,11 @@ def page_test():
         )
 
     st.subheader("Les trois détecteurs")
+<<<<<<< HEAD
     st.dataframe(df, hide_index=True, width='stretch')
+=======
+    st.dataframe(df, hide_index=True, use_container_width=True)
+>>>>>>> 5e527294aab9fb37b2103b8747b9e2001754a45e
 
     left, right = st.columns(2)
     with left:
@@ -294,7 +306,11 @@ def page_stream():
         st.caption(lat["note"])
 
     st.subheader("Dernier passage du consommateur")
+<<<<<<< HEAD
     st.dataframe(pd.DataFrame([meta]).T.rename(columns={0: "valeur"}), width='stretch')
+=======
+    st.dataframe(pd.DataFrame([meta]).T.rename(columns={0: "valeur"}), use_container_width=True)
+>>>>>>> 5e527294aab9fb37b2103b8747b9e2001754a45e
     if run == "demo":
         st.info(
             "Le test des doublons (T06) a relancé le consommateur sur le même topic : "
@@ -355,7 +371,11 @@ def page_alerts():
         st.write(f"Sélection : {fmt(len(out))} alertes, dont {fmt(n_true)} vraies fraudes.")
     else:
         st.write(f"Sélection : {fmt(len(out))} alertes.")
+<<<<<<< HEAD
     st.dataframe(out.head(1000), hide_index=True, width='stretch')
+=======
+    st.dataframe(out.head(1000), hide_index=True, use_container_width=True)
+>>>>>>> 5e527294aab9fb37b2103b8747b9e2001754a45e
     st.caption("Les 1 000 premières lignes sont affichées, triées par score décroissant.")
 
 
@@ -393,7 +413,11 @@ def page_scores():
                 st.bar_chart(h, color=CYAN)
             st.caption("L'axe horizontal donne la borne basse de chaque tranche de score (0 à 1).")
         st.subheader("Aperçu")
+<<<<<<< HEAD
         st.dataframe(scored.head(200), hide_index=True, width='stretch')
+=======
+        st.dataframe(scored.head(200), hide_index=True, use_container_width=True)
+>>>>>>> 5e527294aab9fb37b2103b8747b9e2001754a45e
 
     if "dead_letter" in tables:
         st.subheader("Messages rejetés (dead_letter)")
@@ -401,7 +425,11 @@ def page_scores():
         if dl.empty:
             pill("Aucun message rejeté", True)
         else:
+<<<<<<< HEAD
             st.dataframe(dl, hide_index=True, width='stretch')
+=======
+            st.dataframe(dl, hide_index=True, use_container_width=True)
+>>>>>>> 5e527294aab9fb37b2103b8747b9e2001754a45e
 
 
 def page_batch():
@@ -426,7 +454,11 @@ def page_batch():
         n = int(sql(str(db), f'select count(*) as n from "{name}"')["n"][0])
         with st.expander(f"{name} ({fmt(n)} lignes)", expanded=(n <= 50)):
             st.dataframe(sql(str(db), f'select * from "{name}" limit 50'),
+<<<<<<< HEAD
                          hide_index=True, width='stretch')
+=======
+                         hide_index=True, use_container_width=True)
+>>>>>>> 5e527294aab9fb37b2103b8747b9e2001754a45e
 
 
 PAGES = {
